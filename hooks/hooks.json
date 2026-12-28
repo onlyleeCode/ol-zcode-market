@@ -1,0 +1,16 @@
+{
+  "description": "在后台用独立轻量模型检查会话标题，只更新标题元数据。",
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "zcode-python \"${ZCODE_PLUGIN_ROOT}/scripts/oil_zcode_title.py\" hook || python3 \"${ZCODE_PLUGIN_ROOT}/scripts/oil_zcode_title.py\" hook || python \"${ZCODE_PLUGIN_ROOT}/scripts/oil_zcode_title.py\" hook || py -3 \"${ZCODE_PLUGIN_ROOT}/scripts/oil_zcode_title.py\" hook",
+            "timeout": 20
+          }
+        ]
+      }
+    ]
+  }
+}

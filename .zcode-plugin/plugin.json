@@ -1,0 +1,10 @@
+{
+  "name": "ol-zcode-title",
+  "version": "0.1.0",
+  "description": "在每轮对话结束后，用独立轻量模型按用户的主要交流语言维护稳定的「emoji 对象｜目标」会话标题。",
+  "author": {
+    "name": "onlyleeCode"
+  },
+  "skills": "./skills",
+  "hooks": "./hooks/hooks.json"
+}
