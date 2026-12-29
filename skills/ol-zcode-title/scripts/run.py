@@ -8,7 +8,7 @@ from pathlib import Path
 
 
 def main() -> int:
-    target = Path(__file__).resolve().parents[3] / "scripts" / "oil_zcode_title.py"
+    target = Path(__file__).resolve().parents[3] / "scripts" / "ol_zcode_title.py"
     if not target.is_file():
         sys.stderr.write("未找到插件主脚本：%s\n" % target)
         return 1

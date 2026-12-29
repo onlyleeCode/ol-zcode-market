@@ -1,10 +1,10 @@
 ---
-name: oil-zcode-title
+name: ol-zcode-title
 description: 管理 ZCode 会话的后台自动命名：检查运行状态与 Hook、预览或应用会话标题、固定/解锁标题、暂停/恢复自动命名、查看模型用量与切换内置模型。当用户要求管理 ZCode 会话标题或配置本插件时使用；不用于文章标题、视频标题或文件重命名，也不在普通对话结束时由主 Agent 主动调用。
 license: MIT
 ---
 
-# oil-zcode-title
+# ol-zcode-title
 
 管理 ZCode 会话的后台自动命名。自动命名由插件根目录的 `Stop` Hook 在后台执行；主对话只响应用户明确提出的检查、预览、固定、暂停或切换模型请求。
 

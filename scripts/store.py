@@ -1,4 +1,4 @@
-"""Local state for oil-zcode-title: config, locks, ledger and per-session memory.
+"""Local state for ol-zcode-title: config, locks, ledger and per-session memory.
 
 Everything lives in the plugin data directory. ZCode injects ZCODE_PLUGIN_DATA
 for plugin hooks; the Skill fallback resolves the same directory by convention.
@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import json
 import os
+import shutil
 import tempfile
 import time
 from pathlib import Path
@@ -33,7 +34,16 @@ def data_dir() -> Path:
         value = os.environ.get(key)
         if value:
             return Path(value)
-    return Path.home() / ".zcode" / "cli" / "plugins" / "data" / "oil-zcode-title"
+    root = Path.home() / ".zcode" / "cli" / "plugins" / "data"
+    current = root / "ol-zcode-title"
+    legacy = root / "oil-zcode-title"
+    # One-time migration from the pre-rename directory.
+    if not current.exists() and legacy.is_dir():
+        try:
+            shutil.copytree(legacy, current)
+        except OSError:
+            return legacy
+    return current
 
 
 def _atomic_write(path: Path, payload) -> None:

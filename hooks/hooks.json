@@ -6,7 +6,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "zcode-python \"${ZCODE_PLUGIN_ROOT}/scripts/oil_zcode_title.py\" hook || python3 \"${ZCODE_PLUGIN_ROOT}/scripts/oil_zcode_title.py\" hook || python \"${ZCODE_PLUGIN_ROOT}/scripts/oil_zcode_title.py\" hook || py -3 \"${ZCODE_PLUGIN_ROOT}/scripts/oil_zcode_title.py\" hook",
+            "command": "zcode-python \"${ZCODE_PLUGIN_ROOT}/scripts/ol_zcode_title.py\" hook || python3 \"${ZCODE_PLUGIN_ROOT}/scripts/ol_zcode_title.py\" hook || python \"${ZCODE_PLUGIN_ROOT}/scripts/ol_zcode_title.py\" hook || py -3 \"${ZCODE_PLUGIN_ROOT}/scripts/ol_zcode_title.py\" hook",
             "timeout": 20
           }
         ]

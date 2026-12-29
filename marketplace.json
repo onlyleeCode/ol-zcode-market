@@ -4,11 +4,11 @@
     {
       "name": "ol-zcode-title",
       "source": "./",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "description": "在每轮对话结束后，用独立轻量模型按用户的主要交流语言维护稳定的「emoji 对象｜目标」会话标题。",
-      "displayName": "Oil ZCode Title",
+      "displayName": "OL ZCode Title",
       "displayName_i18n": {
-        "zh-CN": "Oil ZCode 标题"
+        "zh-CN": "OL ZCode 标题"
       },
       "description_i18n": {
         "zh-CN": "自动维护 ZCode 会话标题：类别 emoji + 对象｜目标，稳定、跟随语言、保护手动标题。"

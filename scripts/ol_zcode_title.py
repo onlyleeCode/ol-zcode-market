@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""oil-zcode-title: keep ZCode session titles in sync with the work at hand.
+"""ol-zcode-title: keep ZCode session titles in sync with the work at hand.
 
 The Stop hook calls ``hook`` after every turn. It reads the recent user turns
 from ZCode's local SQLite store, asks a small local model for a stable
@@ -344,7 +344,7 @@ def cmd_configure(args) -> int:
 
 
 def build_parser() -> argparse.ArgumentParser:
-    parser = argparse.ArgumentParser(prog="oil-zcode-title")
+    parser = argparse.ArgumentParser(prog="ol-zcode-title")
     sub = parser.add_subparsers(dest="command", required=True)
 
     hook = sub.add_parser("hook", help="Stop hook entry")
@@ -392,7 +392,7 @@ def main(argv=None) -> int:
         if args.command == "hook":
             print("{}")
             return 0
-        sys.stderr.write("oil-zcode-title: %s\n" % exc)
+        sys.stderr.write("ol-zcode-title: %s\n" % exc)
         return 1
 
 

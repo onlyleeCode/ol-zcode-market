@@ -25,7 +25,7 @@ MODEL_ONLY_SOURCES = {
 
 
 def db_path() -> Path:
-    override = os.environ.get("OIL_ZCODE_DB")
+    override = os.environ.get("OL_ZCODE_DB")
     if override:
         return Path(override)
     return Path.home() / ".zcode" / "cli" / "db" / "db.sqlite"

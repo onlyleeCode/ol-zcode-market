@@ -57,21 +57,21 @@ git clone https://github.com/onlyleeCode/ol-zcode-title.git "$HOME/.zcode/cli/pl
 也可以在终端运行 Skill 里的入口：
 
 ```bash
-python3 skills/oil-zcode-title/scripts/run.py doctor
-python3 skills/oil-zcode-title/scripts/run.py status
-python3 skills/oil-zcode-title/scripts/run.py rename
-python3 skills/oil-zcode-title/scripts/run.py rename --apply
-python3 skills/oil-zcode-title/scripts/run.py lock
-python3 skills/oil-zcode-title/scripts/run.py unlock
-python3 skills/oil-zcode-title/scripts/run.py pause
-python3 skills/oil-zcode-title/scripts/run.py resume
-python3 skills/oil-zcode-title/scripts/run.py usage
-python3 skills/oil-zcode-title/scripts/run.py configure --model workbuddy/deepseek-v4.1-flash
+python3 skills/ol-zcode-title/scripts/run.py doctor
+python3 skills/ol-zcode-title/scripts/run.py status
+python3 skills/ol-zcode-title/scripts/run.py rename
+python3 skills/ol-zcode-title/scripts/run.py rename --apply
+python3 skills/ol-zcode-title/scripts/run.py lock
+python3 skills/ol-zcode-title/scripts/run.py unlock
+python3 skills/ol-zcode-title/scripts/run.py pause
+python3 skills/ol-zcode-title/scripts/run.py resume
+python3 skills/ol-zcode-title/scripts/run.py usage
+python3 skills/ol-zcode-title/scripts/run.py configure --model workbuddy/deepseek-v4.1-flash
 ```
 
 ## 工作原理
 
-1. 每轮对话结束，ZCode 触发插件的 `Stop` Hook，执行 `scripts/oil_zcode_title.py hook`。
+1. 每轮对话结束，ZCode 触发插件的 `Stop` Hook，执行 `scripts/ol_zcode_title.py hook`。
 2. 从 `~/.zcode/cli/db/db.sqlite` 读取最近 6 轮**真实用户消息**，过滤掉运行时注入、模型提示、插件引用等 `model-only` 内容。
 3. 调用本机 magpie 网关 `http://127.0.0.1:3425/v1/chat/completions`，用轻量模型生成候选标题。
 4. 校验格式（恰好一个全角「｜」、最长 48 字符、单个 emoji）后，**条件写回** `session.title`：只覆盖 `first_input` / `generated`，绝不覆盖手动标题。
@@ -83,7 +83,7 @@ ZCode 的侧边栏标题由应用内存中的会话元数据驱动，直接改 S
 
 ## 配置
 
-配置文件位于插件数据目录（默认 `~/.zcode/cli/plugins/data/oil-zcode-title/config.json`）：
+配置文件位于插件数据目录（默认 `~/.zcode/cli/plugins/data/ol-zcode-title/config.json`）：
 
 | 字段 | 默认值 | 说明 |
 | --- | --- | --- |
@@ -101,14 +101,14 @@ ZCode 的侧边栏标题由应用内存中的会话元数据驱动，直接改 S
 修改模型或写回方式：
 
 ```bash
-python3 skills/oil-zcode-title/scripts/run.py configure --model <模型ID>
-python3 skills/oil-zcode-title/scripts/run.py configure --apply-mode db
+python3 skills/ol-zcode-title/scripts/run.py configure --model <模型ID>
+python3 skills/ol-zcode-title/scripts/run.py configure --apply-mode db
 ```
 
 ## 数据与隐私
 
 - 只把最近 6 轮用户消息摘录发送到**本机** magpie 网关，不经过第三方服务器。
-- 本地数据在 `~/.zcode/cli/plugins/data/oil-zcode-title/`：`config.json`、`locks.json`、`titles.json`、`usage.json`、`pending/`。
+- 本地数据在 `~/.zcode/cli/plugins/data/ol-zcode-title/`：`config.json`、`locks.json`、`titles.json`、`usage.json`、`pending/`。
 - 只影响安装后的新对话轮次，不会批量重命名历史会话。
 - 手动改过标题的会话会自动锁定，除非执行 `unlock`。
 
@@ -125,13 +125,13 @@ ol-zcode-title/
 ├── .zcode-plugin/plugin.json   # ZCode 插件清单
 ├── hooks/hooks.json            # Stop Hook
 ├── scripts/
-│   ├── oil_zcode_title.py      # Hook 与 CLI 入口
+│   ├── ol_zcode_title.py      # Hook 与 CLI 入口
 │   ├── zcode_db.py             # 读取会话、条件写回标题
 │   ├── namer.py                # 调用模型、校验标题
 │   ├── policy.py               # 跳过规则
 │   ├── store.py                # 配置、锁定、用量
 │   └── prompts/naming.md       # 命名提示词
-├── skills/oil-zcode-title/     # Skill 与 run.py 入口
+├── skills/ol-zcode-title/     # Skill 与 run.py 入口
 ├── tests/                      # 标准库 unittest
 └── marketplace.json            # 本地插件市场
 ```
