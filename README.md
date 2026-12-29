@@ -27,7 +27,7 @@
 ### 方式一：本地插件市场（推荐）
 
 ```bash
-git clone https://github.com/onlyleeCode/ol-zcode-title.git
+git clone https://github.com/onlyleeCode/ol-zcode-market.git
 ```
 
 然后在 ZCode 中：
@@ -39,7 +39,7 @@ git clone https://github.com/onlyleeCode/ol-zcode-title.git
 ### 方式二：直接放入插件目录
 
 ```bash
-git clone https://github.com/onlyleeCode/ol-zcode-title.git "$HOME/.zcode/cli/plugins/ol-zcode-title"
+git clone https://github.com/onlyleeCode/ol-zcode-market.git "$HOME/.zcode/cli/plugins/ol-zcode-title"
 ```
 
 重启 ZCode 后，在 **设置 → 插件管理** 中确认插件已启用。
