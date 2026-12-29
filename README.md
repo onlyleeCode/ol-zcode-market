@@ -33,7 +33,7 @@ git clone https://github.com/onlyleeCode/ol-zcode-title.git
 然后在 ZCode 中：
 
 1. 打开 **设置 → 插件管理 → 插件市场 → 添加**，粘贴仓库根目录（包含 `marketplace.json` 的那一层）。
-2. 进入 **个人 → ol-zcode-title-market → ol-zcode-title → 安装**。
+2. 进入 **个人 → ol-zcode-market → ol-zcode-title → 安装**。
 3. 新开一个会话，正常聊天即可。
 
 ### 方式二：直接放入插件目录

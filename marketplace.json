@@ -1,10 +1,10 @@
 {
-  "name": "ol-zcode-title-market",
+  "name": "ol-zcode-market",
   "plugins": [
     {
       "name": "ol-zcode-title",
       "source": "./",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "description": "在每轮对话结束后，用独立轻量模型按用户的主要交流语言维护稳定的「emoji 对象｜目标」会话标题。",
       "displayName": "OL ZCode Title",
       "displayName_i18n": {
